@@ -1,0 +1,14 @@
+HiBye
+Copyright (c) 2026 websima.com
+
+The MIT license in LICENSE covers the original HiBye code and documentation.
+The following components retain their own terms.
+
+- The files in vendor/ include third-party libraries, speech models and a font.
+  See vendor/NOTICE.txt and the license files in vendor/ for attribution,
+  licensing and source links.
+- recognizer.js adapts the TinyASR web demo under Apache-2.0 for a local,
+  Persian-only worker. See vendor/LICENSE and vendor/NOTICE.txt.
+
+The root MIT license does not cover the HiBye or Websima logos, icons or
+trademarks. No trademark rights are granted by this license.
