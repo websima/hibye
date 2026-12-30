@@ -1,0 +1,39 @@
+TinyASR https://github.com/dkaraush/tinyasr/tree/c2e03f26442ab2e4b9e14c3919a85eede2f86d84
+TelegramMessenger/TinyASR https://huggingface.co/TelegramMessenger/TinyASR
+web/tinyasr.wasm, web/tinyasr-relaxed.wasm and models/fa.tzf.gz unmodified. See LICENSE (Apache-2.0).
+recognizer.js adapts the web demo to a packaged, Persian-only worker.
+The models were trained primarily on YODAS v3 (ESPnet, CC BY 3.0).
+https://huggingface.co/datasets/espnet/yodas3
+models/silero_vad.onnx.gz from the same commit, Silero VAD (MIT)
+https://github.com/snakers4/silero-vad (LICENSE-Silero)
+Vazirmatn variable WOFF2 from https://github.com/rastikerdar/vazirmatn (OFL.txt)
+
+segmentation.onnx (unmodified, renamed from onnx/model.onnx)
+pyannote/segmentation-3.0, Copyright (c) 2023 CNRS, MIT (LICENSE-pyannote).
+ONNX conversion by onnx-community:
+https://huggingface.co/onnx-community/pyannote-segmentation-3.0/tree/733a93b6473d019a773298e08cefa686894b1854
+
+speaker.onnx (unmodified, renamed from voxceleb_resnet34_LM.onnx)
+WeSpeaker project, wespeaker-voxceleb-resnet34-LM, CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+https://huggingface.co/Wespeaker/wespeaker-voxceleb-resnet34-LM/tree/f0c48c298fd835726c27956a5d617bad7115627e
+
+ONNX Runtime Web 1.22.0, Microsoft Corporation, MIT (LICENSE-ORT)
+https://github.com/microsoft/onnxruntime/tree/v1.22.0
+Bundled ort.wasm.min.mjs and ort-wasm-simd-threaded.{mjs,wasm}.
+See ORT-ThirdPartyNotices.txt.
+
+DOCX export uses docx 9.6.1 (Dolan Miu, MIT, LICENSE-docx), the bundled
+dist/index.mjs from https://github.com/dolanmiu/docx including JSZip (MIT,
+LICENSE-jszip). No CDN, server-side conversion or external dependencies at runtime.
+
+Websima — Results matter, © Websima.
+Unmodified websima-logo-dark.svg from Websima Research,
+phase-01/site-current/public/brand, the new site's horizontal logo.
+
+MP3 encoding uses LAME (https://lame.sourceforge.net/) via lamejs by Alex Zhukov,
+@breezystack/lamejs 1.2.7, LGPL-3.0. See LICENSE-lamejs, LGPL-3.0.txt and
+GPL-3.0.txt. The unmodified ES module dist/lamejs.js is bundled separately
+as lamejs.mjs, and can be replaced with a compatible build.
+Sources and build scripts:
+https://github.com/shijinyu/lamejs/tree/1fb0ef5fa177413107e2e107d054a9b994e3f79c

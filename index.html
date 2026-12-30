@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hibye | ضبط جلسه</title>
+  <link rel="icon" href="icon48.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 14h1m3 0h1m3 0h1M8 17h1m3 0h1"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M3 7V5a1 1 0 0 1 1-1h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h10"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2c2 2 5 3 9 4 0 9-3 13-9 16-6-3-9-7-9-16 4-1 7-2 9-4Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2m-7 9v3"/></symbol>
+    <symbol id="monitor" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M12 18v3M8 21h8M8 11h1m3-2v4m3-3v2"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m3 21 5-1L21 7a2 2 0 0 0 0-3l-1-1a2 2 0 0 0-3 0L4 16ZM14 6l4 4"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="copyIcon" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m5-5-5 5-5-5m-4 5v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3m3 0-1 15H7L6 6m4 5v5m4-5v5"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M19 11V5a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M8 8h7m-7 4h4m-4 4h2m4 1v2m3-5v7m3-5v3"/></symbol>
+    <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8m0-5v5h5m4 0v5l3 2"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+  </svg>
+  <header><div class="wrap row">
+    <div class="brand" dir="ltr"><img src="logo.png" width="46" height="46" alt=""><b dir="ltr">hibye</b></div>
+    <div class="privacy"><svg><use href="#shield"/></svg>پردازش روی دستگاه<span>صدا و متن از مرورگر خارج نمی‌شوند</span></div>
+  </div></header>
+  <main class="wrap">
+    <aside class="card">
+      <button id="new" class="primary"><svg><use href="#plus"/></svg>جلسهٔ جدید</button>
+      <h2><svg><use href="#time"/></svg>جلسه‌های من <span id="count"></span></h2>
+      <label id="filter" hidden><svg><use href="#search"/></svg><input id="query" type="search" aria-label="جست‌وجو در جلسه‌ها" placeholder="جست‌وجو در عنوان و متن"></label>
+      <div id="archive"></div>
+      <div id="noHistory"><svg><use href="#folder"/></svg><p></p></div>
+      <footer>
+        <a class="websima" dir="ltr" href="https://websima.com/" target="_blank" rel="noopener noreferrer" aria-label="وب‌سیما">
+          <img src="websima-logo-dark.svg" alt="Websima — Results matter" width="128" height="36">
+        </a>
+        <span dir="ltr">© <span id="year"></span> Websima</span>
+      </footer>
+    </aside>
+    <section>
+      <div class="row heading">
+        <label class="name"><input id="name" maxlength="96" aria-label="عنوان جلسه" placeholder="جلسهٔ بدون عنوان" autocomplete="off"><svg><use href="#pen"/></svg></label>
+        <div class="date"><svg><use href="#calendar"/></svg><span id="date"></span></div>
+      </div>
+      <div class="card setup">
+        <div class="row" id="settings">
+          <div class="modes">
+            <button id="online" aria-pressed="true"><svg><use href="#monitor"/></svg>آنلاین</button>
+            <button id="room" aria-pressed="false"><svg><use href="#mic"/></svg>حضوری</button>
+          </div>
+          <div class="options">
+            <label id="local" class="switch">میکروفون من<input type="checkbox" role="switch" id="includeMic" checked></label>
+            <span id="source" hidden></span>
+            <label class="switch" title="با خاموش کردن این گزینه، مدل‌های تفکیک صدا بارگذاری نمی‌شوند.">تفکیک گویندگان<input type="checkbox" role="switch" id="diarize" checked></label>
+            <label id="limitField">تعداد نفرات
+              <select id="speakerLimit">
+                <option value="0">خودکار</option>
+                <option value="2">۲ نفر</option>
+                <option value="3">۳ نفر</option>
+                <option value="4">۴ نفر</option>
+                <option value="5">۵ نفر</option>
+                <option value="6">۶ نفر</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="row" id="savedInfo" hidden><span id="savedMode"></span><button id="delete"><svg><use href="#trash"/></svg>حذف جلسه</button></div>
+        <div class="console" id="console">
+          <div class="timing"><span id="status" role="status">آمادهٔ ضبط</span><strong id="timer" dir="ltr">00:00:00</strong></div>
+          <canvas width="900" height="280" id="wave" aria-hidden="true"></canvas>
+          <div class="controls">
+            <button id="start"><i></i>شروع ضبط</button>
+            <button id="pause" hidden>مکث</button>
+            <button id="stop" hidden><i></i>پایان</button>
+          </div>
+        </div>
+        <div class="row playback" hidden id="playback">
+          <audio id="player" controls></audio>
+          <div class="downloads">
+            <button id="mp3" class="border"><svg><use href="#download"/></svg><span id="mp3Label">دانلود MP3</span></button>
+            <button id="wav" class="border" hidden>WAV</button>
+          </div>
+        </div>
+        <div class="hint"><svg><use href="#info"/></svg><span id="hint"></span></div>
+      </div>
+      <p id="alert" role="alert" hidden></p>
+      <div class="card sheet" id="transcriptCard">
+        <div class="row toolbar">
+          <h2><svg><use href="#note"/></svg>متن جلسه</h2>
+          <div class="actions">
+            <button id="copy" disabled><svg><use href="#copyIcon"/></svg>کپی</button>
+            <button id="md" disabled title="دانلود Markdown" aria-label="دانلود Markdown" dir="ltr"><svg><use href="#download"/></svg>Markdown</button>
+            <button id="docx" disabled title="دانلود Word" aria-label="دانلود Word" dir="ltr"><svg><use href="#download"/></svg>Word</button>
+          </div>
+        </div>
+        <div id="speakers" hidden>
+          <strong id="speakerCount"></strong>
+          <span id="speakerTip"></span>
+        </div>
+        <div id="transcript" tabindex="0" aria-label="متن جلسه">
+          <div id="empty">
+            <svg class="art" viewBox="0 0 160 106" aria-hidden="true">
+              <defs>
+                <linearGradient id="paper" x2="1" y2="1"><stop stop-color="#f8faff"/><stop offset="1" stop-color="#dedfff"/></linearGradient>
+                <linearGradient id="sound" x2="1" y2=".6"><stop stop-color="#8f6eff"/><stop offset="1" stop-color="#4032cd"/></linearGradient>
+              </defs>
+              <ellipse cx="80" cy="94" rx="49" ry="5" fill="#edefff" stroke="none"/>
+              <g transform="rotate(-13 77 50)"><rect x="46" y="15" width="60" height="74" rx="10" fill="#ccdcff" stroke="#bcc8ff"/></g>
+              <g transform="rotate(8 82 48)">
+                <rect x="52" y="8" width="60" height="78" rx="10" fill="url(#paper)" stroke="#bcbaf2"/>
+                <path d="M64 24h24m-24 10h35m-35 10h33m-33 10h17" stroke="#9791e6" stroke-width="4"/>
+              </g>
+              <circle cx="105" cy="70" r="24" fill="url(#sound)" stroke="white" stroke-width="3"/>
+              <path d="M93 68v4m6-10v16m6-21v26m6-20v14m6-10v6" stroke="#fff" stroke-width="3.3"/>
+              <path d="M30 35h9m-4.5-4.5v9M130 25h8m-4-4v8" stroke="#aaa1f9" stroke-width="2.5"/><circle cx="25" cy="71" r="2" fill="#70bbff" stroke="none"/>
+            </svg>
+            <b id="emptyTitle">متن زندهٔ جلسه</b>
+            <span id="emptyDetail">با شروع ضبط، گفتار فارسی اینجا نوشته می‌شود.</span>
+          </div>
+          <div id="lines"></div>
+          <div id="draft"></div>
+        </div>
+        <div class="row foot"><span id="words">۰ واژه</span><span id="saving"></span></div>
+      </div>
+      <p id="notice">پیش از ضبط، رضایت شرکت‌کنندگان را بگیرید. تا پایان ضبط این تب را باز نگه دارید.</p>
+    </section>
+  </main>
+  <dialog id="speakerEditor" aria-labelledby="editorHeading">
+    <form id="editForm">
+      <h2 id="editorHeading">ویرایش گوینده</h2>
+      <p id="quote"></p>
+      <label for="who">این بخش را چه کسی گفته؟</label>
+      <select id="who"></select>
+      <label for="speakerName" id="nameLabel">نام گوینده در کل جلسه</label>
+      <input id="speakerName" maxlength="48" autocomplete="off" placeholder="نام گوینده">
+      <label id="mergeField" hidden><input type="checkbox" id="merge"> <span id="mergeLabel"></span></label>
+      <small id="editHint"></small>
+      <div class="row">
+        <button id="cancelEdit" type="button" class="border">انصراف</button>
+        <button type="submit" class="primary">ذخیرهٔ تغییرات</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="confirm">
+    <h2>جلسه حذف شود؟</h2>
+    <p>صدا و متن این جلسه از مرورگر پاک می‌شوند. این کار قابل بازگشت نیست.</p>
+    <form method="dialog" class="row"><button value="cancel" class="border" autofocus>انصراف</button><button value="delete" class="danger">حذف جلسه</button></form>
+  </dialog>
+  <dialog id="leaveRecovery" aria-labelledby="leaveTitle">
+    <h2 id="leaveTitle">از جلسهٔ ذخیره‌نشده خارج می‌شوید؟</h2>
+    <p>ممکن است با خروج، بخش‌هایی از صدا و متن برای همیشه از دست بروند. پیش از خروج آن‌ها را دانلود کنید.</p>
+    <form method="dialog" class="row">
+      <button value="stay" class="border" autofocus>ماندن در جلسه</button>
+      <button value="leave" class="danger">خروج از جلسه</button>
+    </form>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
