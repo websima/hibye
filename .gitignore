@@ -1,0 +1,11 @@
+.DS_Store
+*.log
+*.zip
+*.wav
+*.mp3
+*.webm
+*.m4a
+*.docx
+.env
+.env.*
+node_modules/
