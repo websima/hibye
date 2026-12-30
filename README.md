@@ -2,7 +2,7 @@
   <img src="icon128.png" width="88" alt="HiBye">
   <h1>HiBye | های‌بای</h1>
   <p dir="rtl">ضبط جلسه و تبدیل گفتار فارسی به متن در مرورگر کروم</p>
-  <p dir="rtl"><a href="https://github.com/ami3en/hibye/releases/download/v1.4.2/hibye-1.4.2.zip"><strong>دانلود های‌بای ۱.۴.۲</strong></a> · <a href="https://github.com/ami3en/hibye/releases">همهٔ نسخه‌ها</a> · <a href="https://websima.com/">وب‌سیما</a></p>
+  <p dir="rtl"><a href="https://github.com/websima/hibye/releases/download/v1.4.2/hibye-1.4.2.zip"><strong>دانلود های‌بای ۱.۴.۲</strong></a> · <a href="https://github.com/websima/hibye/releases">همهٔ نسخه‌ها</a> · <a href="https://websima.com/">وب‌سیما</a></p>
 </div>
 
 <div dir="rtl">
@@ -19,7 +19,7 @@
 
 برای نصب به نسخهٔ ۱۱۶ یا جدیدتر گوگل کروم روی رایانه نیاز دارید.
 
-۱. <a href="https://github.com/ami3en/hibye/releases/download/v1.4.2/hibye-1.4.2.zip">فایل نصب های‌بای</a> را دانلود کنید و از حالت فشرده خارج کنید. پوشهٔ افزونه را در یک مسیر ثابت نگه دارید.
+۱. <a href="https://github.com/websima/hibye/releases/download/v1.4.2/hibye-1.4.2.zip">فایل نصب های‌بای</a> را دانلود کنید و از حالت فشرده خارج کنید. پوشهٔ افزونه را در یک مسیر ثابت نگه دارید.
 
 ۲. در نوار آدرس کروم <code>chrome://extensions</code> را وارد کنید و گزینهٔ <bdi>Developer mode</bdi> را روشن کنید.
 
