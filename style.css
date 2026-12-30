@@ -27,6 +27,14 @@ header .row{height:80px}
 .privacy{font-weight:600;color:#4438b8;font-size:13px}
 .privacy svg{width:20px;height:20px}
 .privacy span{color:var(--sub);font-weight:400;border-right:1px solid #dcdef1;margin-right:6px;padding-right:14px}
+.headerTools,#releaseNotice,#releaseNotice a,.updateActions a{display:flex;align-items:center;gap:12px}
+.headerTools{gap:22px}
+#updates{padding:7px 12px;font-size:13px}
+#updates.available{color:var(--accent);background:var(--tint);border-color:#c7c0ff}
+#releaseNotice{margin-top:16px;background:#eeedff;color:#3b2e9b;border:1px solid #dcd7ff;border-radius:16px;padding:12px 17px;font-size:14px;font-weight:600;flex-wrap:wrap}
+#releaseLabel{margin-inline-end:auto}
+#releaseNotice a,.updateActions a{padding:8px 14px;gap:7px;border-radius:11px;font-size:14px;text-decoration:none;font-weight:600;justify-content:center}
+#installHelp{color:var(--accent)}
 main{display:grid;grid-template-columns:288px minmax(0,1fr);gap:26px;padding:28px 0 24px;align-items:start}
 .card,dialog{background:var(--surface);border:1px solid var(--rule);border-radius:22px;box-shadow:0 6px 26px #34327d08,0 1px 4px #34327d03}
 h2{font-size:17px;font-weight:740;gap:10px}
@@ -140,6 +148,18 @@ dialog label{font-size:14px;font-weight:600;display:block;margin:10px 0 4px}
 dialog input,dialog select{padding:9px 12px;width:100%;border:1px solid #d4d7ed;border-radius:11px}
 dialog small{display:block;color:var(--sub);margin-top:8px}
 dialog .row{margin-top:20px}
+#updateDialog{width:min(94%,465px);font-size:14px}
+#updateDialog>.row:first-child{margin:0}
+#closeUpdate{padding:0 6px;font:26px/1.2 Arial;color:var(--sub)}
+#installedVersion{font-weight:700;color:var(--ink)}
+#releaseState{background:var(--tint);padding:11px 14px;border-radius:12px;color:#4331a6;font-weight:600}
+#updateDialog .updateActions{flex-wrap:wrap;margin-top:12px}
+.updateActions>*{flex:1;white-space:nowrap}
+#updateDialog .switch{justify-content:space-between;margin-top:20px;border-top:1px solid var(--rule);padding-top:17px}
+#installSteps{margin:16px 0}
+#installSteps summary,.releasesLink{color:var(--accent);cursor:pointer;font-weight:600}
+#installSteps ol{padding-inline-start:22px;line-height:2;color:#474b66;margin:8px 0}
+.releasesLink{font-size:13px;text-underline-offset:4px}
 #quote{background:#f4f4ff;border-radius:12px;padding:11px 15px;max-height:24vh;overflow:auto;overflow-wrap:anywhere}
 #toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#26205a;color:white;padding:11px 22px;border-radius:12px;box-shadow:0 4px 18px #24165730}
 @media(max-width:1110px){
@@ -164,8 +184,11 @@ dialog .row{margin-top:20px}
   header .row{height:69px}
   #transcript{height:clamp(240px,calc(100vh - 596px),550px)}
 }
-@media(max-width:655px){
+@media(max-width:740px){
   .privacy span{display:none}
+  .headerTools{gap:12px}
+}
+@media(max-width:655px){
   .wrap{width:calc(100% - 28px)}
   header .row{height:66px}
   .brand img{width:33px;height:33px}
@@ -208,6 +231,15 @@ dialog .row{margin-top:20px}
   .line>button{margin-bottom:6px}
   .foot{padding:9px 14px}
   aside{padding-inline:14px}
+}
+@media(max-width:480px){
+  #updates span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #updates{padding:8px}
+  .privacy{font-size:12px;gap:4px}
+  #releaseNotice{gap:6px;padding:12px}
+  #releaseLabel{width:100%;margin-bottom:5px}
+  #releaseNotice a,#installHelp{font-size:13px;padding:6px 9px}
+  #updateDialog{padding:18px}
 }
 @media(max-width:405px){
   .actions button{padding:4px 7px}

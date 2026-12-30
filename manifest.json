@@ -2,13 +2,16 @@
   "manifest_version": 3,
   "name": "hibye",
   "description": "ضبط و تبدیل گفتار فارسی به متن با تفکیک اختیاری گویندگان و خروجی MP3 و Word و Markdown روی همین دستگاه",
-  "version": "1.4.2",
+  "version": "1.5.0",
   "minimum_chrome_version": "116",
   "permissions": [
-    "unlimitedStorage"
+    "unlimitedStorage",
+    "alarms",
+    "storage"
   ],
   "background": {
-    "service_worker": "background.js"
+    "service_worker": "background.js",
+    "type": "module"
   },
   "icons": {
     "16": "icon16.png",
@@ -20,6 +23,6 @@
     "default_title": "hibye | ضبط و متن جلسه"
   },
   "content_security_policy": {
-    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'none'"
+    "extension_pages": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' https://api.github.com/repos/websima/hibye/releases/latest; media-src 'self' blob:; object-src 'none'; base-uri 'none'"
   }
 }
