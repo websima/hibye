@@ -1,0 +1,169 @@
+{
+  "version": "v1.4.2",
+  "hibye_git_commit": "b78d13481570a41457aad3874a619c362238b5b0",
+  "hardware": "Intel Core i5-10500, macOS, CPU only, some concurrent workloads",
+  "order_of_inputs": [
+    "cv",
+    "speech",
+    "fleurs"
+  ],
+  "inputs": {
+    "cv": {
+      "url": "https://huggingface.co/datasets/aliyzd95/common_voice_26_0_fa",
+      "revision": "842a58201a36b4618d9e1ed42f2ed88af59e57f3",
+      "split": "test",
+      "rows_0_based": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "reference_words": 259,
+      "audio_seconds": 169.284,
+      "pcm16_sha256": "0c4eee2ed2f820588b91893ca122fb48fcac8621e0e499f4d4fccd7121ca703b"
+    },
+    "speech": {
+      "url": "https://huggingface.co/datasets/C1Tech/Persian-ASR-Benchmark",
+      "revision": "eedc3d60f19757b4527299c85f8da5723ee82ca6",
+      "split": "train",
+      "rows_0_based": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ],
+      "reference_words": 454,
+      "audio_seconds": 191.371,
+      "pcm16_sha256": "2c601ce636fe3a08887aabeb7e01d570eb535604173f264331b7dc1196f57793"
+    },
+    "fleurs": {
+      "url": "https://huggingface.co/datasets/MohammadGholizadeh/fleurs-farsi",
+      "revision": "9a8c14cc8c94efdc56ee916dde4391fc507fab55",
+      "split": "test",
+      "rows_0_based": [
+        0,
+        1,
+        4,
+        7,
+        10,
+        12,
+        14,
+        17,
+        19,
+        22,
+        25,
+        28,
+        31,
+        34,
+        36,
+        38,
+        39,
+        41,
+        42,
+        45
+      ],
+      "reference_words": 540,
+      "audio_seconds": 361.08,
+      "pcm16_sha256": "da278e3d9be8132dae2a1afdbf2e4c7cca0ac98bedec5e47ef6f45fcb7ffee38"
+    }
+  },
+  "audio": "Source recordings converted to mono, soxr to 16000 Hz if necessary, 0.6 seconds silence after each clip including the last, one signed PCM16 stream per corpus. No audio uploaded.",
+  "normalization": "NFKC and casefold. Strip diacritics (Mn), format (Cf) and tatweel. Map ZWNJ to space first. Map Arabic yeh, alef maksura and kaf to Persian yeh and kaf. Normalize Persian and Arabic-Indic digits to ASCII. Convert all remaining non-alphanumerics to spaces and collapse whitespace. No normalization of spoken numbers or colloquial forms.",
+  "scoring": "Levenshtein edits on tokens, then on characters without spaces. Sum edit counts over the three files divided by corresponding sum of reference units. The distributions are small convenience samples, not confidence bounds.",
+  "timing": "Elapsed time per file excluding model initialization and disk reads. Runs under variable load. These are not controlled speed comparisons.",
+  "conditions": {
+    "HiBye": "Node v24.24.0, original recognizer.js and transcript.js, 1 channel, 2048 samples per block, speaker separation off",
+    "vosk": "https://alphacephei.com/vosk/models/vosk-model-small-fa-0.42.zip, one recognizer per file, 2048 sample blocks",
+    "whisper": "whisper.cpp, multilingual Q5_1 weights, fa, no translation, greedy with default temperature fallback, 4 threads. Entire files, one model instance per variant.",
+    "python_libraries": {
+      "numpy": "1.26.4",
+      "pywhispercpp": "1.2.0",
+      "vosk": "0.3.44",
+      "soxr": "1.2.0",
+      "soundfile": "0.13.1"
+    },
+    "sha256": {
+      "vosk-fa.zip": "977cb5faa538f3a835ccfd35f5f6d8284b5c450b89c700b9bd4736b66536ad46",
+      "whisper-base.bin": "422f1ae452ade6f30a004d7e5c6a43195e4433bc370bf23fac9cc591f01a8898",
+      "whisper-small.bin": "ae85e4a935d7a567bd102fe55afc16bb595bdb618e11b2fc7591bc08120411bb"
+    }
+  },
+  "extra_noise_test": {
+    "selection": "C1Tech rows 0 to 11, 77.454 s. Added Gaussian white noise using NumPy default_rng(42), scaled to +10dB SNR overall. Excluded from main results.",
+    "original": {
+      "words": 192,
+      "we": 27,
+      "wer": 14.0625,
+      "ce": 19,
+      "cer": 2.7181688125894135
+    },
+    "with_noise": {
+      "words": 192,
+      "we": 34,
+      "wer": 17.708333333333332,
+      "ce": 56,
+      "cer": 8.011444921316166
+    }
+  },
+  "sensitivity_check": {
+    "small_without_temperature_fallback": 79.0901835594573,
+    "small_with_default_fallback": 62.889066241021546,
+    "note": "The default decoding run for both Whisper models is used in the main comparison. A pilot with fallback disabled repeated phrases in some Whisper Small segments. Vosk single-run values may vary slightly."
+  }
+}
